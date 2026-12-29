@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+node_modules
+dist
+coverage
+test
+*.spec.ts
+.agents
+docker-compose.yml
+README.md
+AGENTS.md
