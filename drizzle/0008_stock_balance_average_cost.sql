@@ -1,0 +1,2 @@
+ALTER TABLE "stock_balance" ADD COLUMN "average_cost" numeric(12, 2) DEFAULT '0.00' NOT NULL;--> statement-breakpoint
+ALTER TABLE "stock_balance" ADD CONSTRAINT "stock_balance_average_cost_non_negative" CHECK (average_cost >= 0);

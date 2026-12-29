@@ -1,0 +1,2 @@
+ALTER TABLE "stock_balance" ADD COLUMN "min_stock" numeric(12, 3) DEFAULT '0.000' NOT NULL;--> statement-breakpoint
+ALTER TABLE "stock_balance" ADD CONSTRAINT "stock_balance_min_stock_non_negative" CHECK (min_stock >= 0);
