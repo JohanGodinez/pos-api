@@ -62,7 +62,7 @@ function credentials(overrides: Partial<UserCredentials> = {}): UserCredentials 
 
 /** El fallo debe ser un 401 con el mensaje genérico, sin emitir token. */
 async function expectUnauthorized(
-  attempt: Promise<{ accessToken: string }>,
+  attempt: Promise<unknown>,
   issue: ReturnType<typeof vi.fn>,
 ): Promise<void> {
   const error = await attempt.then(

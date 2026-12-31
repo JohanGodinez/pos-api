@@ -1,5 +1,6 @@
 import { BadRequestException, Inject, Injectable, type OnApplicationBootstrap } from '@nestjs/common';
 import type { UserRole } from '../database/schema.js';
+import { isMultiTenantEnabled } from '../tenancy/tenant-slug.util.js';
 import {
   PERMISSION_CATALOG,
   REQUIRED_ADMIN_PERMISSIONS,
@@ -29,6 +30,7 @@ export class RolesService implements OnApplicationBootstrap {
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
+    if (isMultiTenantEnabled()) return;
     await this.rolePermissions.ensureDefaults();
   }
 

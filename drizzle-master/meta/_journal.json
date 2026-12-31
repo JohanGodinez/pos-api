@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798753741072,
+      "tag": "0000_create_tenants",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798754691866,
+      "tag": "0001_create_tenant_user_lookup",
+      "breakpoints": true
+    }
+  ]
+}

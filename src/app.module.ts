@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, type MiddlewareConsumer, type NestModule } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -12,6 +12,8 @@ import { PurchasesModule } from './purchases/purchases.module.js';
 import { ReportsModule } from './reports/reports.module.js';
 import { SalesModule } from './sales/sales.module.js';
 import { SettingsModule } from './settings/settings.module.js';
+import { TenancyModule } from './tenancy/tenancy.module.js';
+import { TenantResolutionMiddleware } from './tenancy/tenant-resolution.middleware.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,6 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'pos-api',
     }),
     DatabaseModule,
+    TenancyModule,
     AuthModule,
     CashModule,
     CatalogModule,
@@ -39,4 +42,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer): void {
+    consumer.apply(TenantResolutionMiddleware).forRoutes('*path');
+  }
+}

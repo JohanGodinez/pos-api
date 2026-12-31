@@ -1,12 +1,14 @@
 import { Inject, Injectable, Logger, type OnApplicationBootstrap } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import { isUniqueViolation } from '../database/pg-errors.js';
+import { isMultiTenantEnabled } from '../tenancy/tenant-slug.util.js';
 import { USER_REPOSITORY, type UserRepository } from './users.repository.js';
 
 /**
- * Crea un usuario admin al arrancar solo si `SEED_ADMIN_EMAIL` y
- * `SEED_ADMIN_PASSWORD` están definidos; sin ellas no crea nada. La
- * contraseña se guarda como hash scrypt, nunca en claro.
+ * Crea un usuario admin al arrancar solo en modo single-tenant y si
+ * `SEED_ADMIN_EMAIL` y `SEED_ADMIN_PASSWORD` están definidos; sin ellas no
+ * crea nada. En modo multi-tenant el admin inicial se crea al aprovisionar
+ * cada empresa.
  */
 @Injectable()
 export class AdminSeedService implements OnApplicationBootstrap {
@@ -18,6 +20,8 @@ export class AdminSeedService implements OnApplicationBootstrap {
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
+    if (isMultiTenantEnabled()) return;
+
     const email = process.env.SEED_ADMIN_EMAIL;
     const password = process.env.SEED_ADMIN_PASSWORD;
     if (!email || !password) return;

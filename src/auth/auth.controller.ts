@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { AuthenticationGuard, CurrentUser, Public } from '@nestjs/authentication';
 import { loginSchema, type LoginBody } from './auth.schema.js';
-import { AuthService } from './auth.service.js';
+import { AuthService, type LoginResult } from './auth.service.js';
 import type { AuthUser } from './auth.types.js';
 
 @Controller('auth')
@@ -11,7 +11,7 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(200)
-  login(@Body({ schema: loginSchema }) body: LoginBody): Promise<{ accessToken: string }> {
+  login(@Body({ schema: loginSchema }) body: LoginBody): Promise<LoginResult> {
     return this.auth.login(body.email, body.password);
   }
 
